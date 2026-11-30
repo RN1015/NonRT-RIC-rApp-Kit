@@ -1,0 +1,42 @@
+# O-RAN part of the "nonrtric-rapp" flavour.
+# Merged on top of dep/smo-install/helm-override/default/oran-override.yaml.
+# Based on the upstream "rappmanager" flavour, but keeps the A1 simulators
+# so A1 policies can be tried without a real Near-RT RIC.
+nonrtric:
+  installPms: true
+  installA1simulator: true
+  installControlpanel: true
+  installInformationservice: true
+  installNonrtricgateway: true
+  installKong: true
+  installDmeparticipant: true
+  installrAppmanager: true
+  installCapifcore: true
+  installServicemanager: true
+  installTopology: false
+  installDmaapadapterservice: false
+  installRanpm: false
+common:
+  influxdb2:
+    enabled: false
+  kafka-client:
+    enabled: false
+  keycloak:
+    enabled: false
+  keycloak-proxy:
+    enabled: false
+  minio:
+    enabled: false
+  opa:
+    enabled: false
+  opa-rule-db:
+    enabled: false
+  redpanda-console:
+    enabled: false
+  patch:
+    strimzi: false
+    vescollector: false
+    policy: true
+    cps: false
+smo:
+  installTeiv: false

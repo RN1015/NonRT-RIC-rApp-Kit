@@ -1,0 +1,25 @@
+# ONAP part of the "nonrtric-rapp" flavour.
+# Merged on top of dep/smo-install/helm-override/default/onap-override.yaml
+# by 2-install-oran.sh. Lists here REPLACE the default lists.
+cps:
+  enabled: false
+dcaegen2-services:
+  enabled: false
+mariadb-galera:
+  enabled: false
+sdnc:
+  enabled: false
+policy:
+  policy-clamp-ac-k8s-ppnt:
+    repoList:
+      helm:
+        repos:
+          # The in-cluster chartmuseum that the rApp Manager uploads rApp charts to.
+          # The upstream "rappmanager" flavour leaves this out, and without it every
+          # rApp deploy fails with "Helm Repository/Protocol is not permitted".
+          - repoName: local
+            address: http://chartmuseum.nonrtric.svc.cluster.local:8080
+          - repoName: kong
+            address: https://charts.konghq.com
+          - repoName: bitnami
+            address: https://charts.bitnami.com/bitnami
